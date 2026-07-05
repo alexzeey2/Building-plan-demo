@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iron & Ash — Heavy Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black: #0D0D0C;
+    --ink: #171614;
+    --concrete: #B9B4A8;
+    --paper: #F7F5F0;
+    --yellow: #F4C40F;
+    --rust: #A13B1F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper);color:var(--black);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
+  h1,h2,h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0.01em;}
+  .mono{font-family:'Space Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+
+  /* ---------------- NAV ---------------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 5%;background:var(--black);
+    border-bottom:4px solid var(--yellow);
+  }
+  .logo{color:var(--paper);font-family:'Anton',sans-serif;font-size:1.3rem;letter-spacing:0.03em;}
+  .logo span{color:var(--yellow);}
+  .nav-links{display:flex;gap:32px;}
+  .nav-links a{color:var(--concrete);font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;position:relative;padding-bottom:4px;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--yellow);transition:width .2s;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-links a:hover{color:var(--paper);}
+  .stamp-btn{
+    background:var(--yellow);color:var(--black);padding:12px 22px;font-weight:700;
+    font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;border:2px solid var(--black);
+    transform:rotate(-2deg);cursor:pointer;transition:transform .15s;
+  }
+  .stamp-btn:hover{transform:rotate(0deg) scale(1.04);}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--paper);font-size:1.5rem;cursor:pointer;}
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:flex-end;
+    background:
+      linear-gradient(180deg, rgba(13,13,12,0.35) 0%, rgba(13,13,12,0.92) 82%),
+      url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1400&q=80') center/cover;
+    padding:0 5% 100px;
+  }
+  .ruler{
+    position:absolute;left:0;top:80px;bottom:0;width:34px;
+    background:var(--black);
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:20px 0;
+  }
+  .ruler .tick{color:var(--yellow);font-size:0.6rem;text-align:center;transform:rotate(180deg);writing-mode:vertical-rl;}
+  .hero-inner{max-width:900px;padding-left:50px;}
+  .hero .eyebrow{
+    display:inline-block;background:var(--yellow);color:var(--black);padding:6px 14px;
+    font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;
+    margin-bottom:22px;font-weight:700;
+  }
+  .hero h1{
+    color:var(--paper);font-size:clamp(2.8rem,7vw,5.6rem);line-height:0.94;margin-bottom:26px;
+  }
+  .hero h1 .hl{color:var(--yellow);}
+  .hero p{color:var(--concrete);font-size:1.08rem;max-width:520px;line-height:1.6;margin-bottom:32px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{padding:16px 28px;font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;cursor:pointer;border:2px solid var(--yellow);transition:all .2s;}
+  .btn-fill{background:var(--yellow);color:var(--black);}
+  .btn-fill:hover{background:transparent;color:var(--yellow);}
+  .btn-line{background:transparent;color:var(--paper);border-color:var(--paper);}
+  .btn-line:hover{border-color:var(--yellow);color:var(--yellow);}
+
+  /* ---------------- HAZARD TICKER ---------------- */
+  .ticker-strip{
+    background:repeating-linear-gradient(-45deg, var(--yellow), var(--yellow) 22px, var(--black) 22px, var(--black) 44px);
+    padding:14px 0;overflow:hidden;white-space:nowrap;border-top:4px solid var(--black);border-bottom:4px solid var(--black);
+  }
+  .ticker-track{display:inline-block;animation:scroll-left 22s linear infinite;}
+  .ticker-track span{
+    display:inline-block;background:var(--black);color:var(--paper);padding:6px 22px;margin:0 10px;
+    font-family:'Space Mono',monospace;font-size:0.85rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;
+  }
+  @keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  section{padding:100px 5%;max-width:1300px;margin:0 auto;}
+  .section-head{max-width:620px;margin-bottom:56px;}
+  .section-head .tag{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--rust);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;display:block;}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:16px;}
+  .section-head p{color:#4a473f;font-size:1.02rem;line-height:1.6;}
+
+  /* ---------------- SERVICES: work-order manifest ---------------- */
+  .manifest{border-top:3px solid var(--black);}
+  .manifest-row{
+    border-bottom:3px solid var(--black);display:grid;grid-template-columns:90px 1fr 40px;align-items:center;
+    padding:26px 0;cursor:pointer;transition:background .2s;
+  }
+  .manifest-row:hover{background:rgba(244,196,15,0.12);}
+  .manifest-row .frac{font-family:'Space Mono',monospace;color:var(--rust);font-weight:700;font-size:1rem;}
+  .manifest-row h3{font-size:1.5rem;}
+  .manifest-row .plus{font-family:'Space Mono',monospace;font-size:1.6rem;transition:transform .25s;}
+  .manifest-row.open .plus{transform:rotate(45deg);}
+  .manifest-body{max-height:0;overflow:hidden;transition:max-height .35s ease;grid-column:1/-1;}
+  .manifest-row.open .manifest-body{max-height:160px;}
+  .manifest-body-inner{padding:6px 0 4px 90px;color:#4a473f;font-size:0.98rem;line-height:1.6;max-width:640px;}
+  .manifest-body-inner .spec{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--rust);display:block;margin-top:10px;}
+
+  /* ---------------- PROCESS: load meter ---------------- */
+  .meter-wrap{background:var(--ink);color:var(--paper);}
+  .meter-wrap .section-head p{color:var(--concrete);}
+  .meter-wrap .section-head .tag{color:var(--yellow);}
+  .meter{position:relative;height:6px;background:#39362e;margin:70px 0 0;border-radius:3px;}
+  .meter-fill{position:absolute;left:0;top:0;height:100%;width:100%;background:var(--yellow);border-radius:3px;}
+  .meter-points{display:grid;grid-template-columns:repeat(4,1fr);margin-top:-6px;}
+  .mpoint{position:relative;padding-top:34px;}
+  .mpoint::before{
+    content:"";position:absolute;top:0;left:0;width:14px;height:14px;background:var(--yellow);
+    border:3px solid var(--ink);border-radius:50%;transform:translateY(-50%);
+  }
+  .mpoint .mono{color:var(--yellow);font-size:0.75rem;}
+  .mpoint h3{font-size:1.15rem;margin:10px 0 8px;}
+  .mpoint p{color:var(--concrete);font-size:0.9rem;line-height:1.55;max-width:250px;}
+
+  /* ---------------- STATS: rebar wall ---------------- */
+  .stat-wall{display:flex;border-top:4px solid var(--black);border-bottom:4px solid var(--black);}
+  .stat-col{flex:1;padding:44px 30px;border-right:4px solid var(--black);}
+  .stat-col:last-child{border-right:none;}
+  .stat-col .figure{font-family:'Anton',sans-serif;font-size:3.2rem;color:var(--rust);line-height:1;}
+  .stat-col .label{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--black);margin-top:10px;text-transform:uppercase;}
+
+  /* ---------------- PROJECTS: filmstrip ---------------- */
+  .filmstrip{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;}
+  .filmstrip::-webkit-scrollbar{height:6px;}
+  .filmstrip::-webkit-scrollbar-thumb{background:var(--black);}
+  .frame{min-width:340px;scroll-snap-align:start;position:relative;aspect-ratio:3/4;background:var(--concrete);}
+  .frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(20%) contrast(1.05);}
+  .frame .frame-tag{
+    position:absolute;top:14px;left:14px;background:var(--black);color:var(--yellow);
+    font-family:'Space Mono',monospace;font-size:0.72rem;padding:5px 10px;letter-spacing:0.05em;
+  }
+  .frame .frame-title{
+    position:absolute;bottom:0;left:0;right:0;padding:18px;background:linear-gradient(to top, rgba(13,13,12,0.9), transparent);color:var(--paper);
+  }
+
+  /* ---------------- APPROVAL STAMP TESTIMONIAL ---------------- */
+  .approval{display:flex;align-items:center;gap:50px;flex-wrap:wrap;}
+  .stamp{
+    width:150px;height:150px;border:5px solid var(--rust);border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);
+    font-family:'Anton',sans-serif;color:var(--rust);text-align:center;font-size:1.1rem;line-height:1.15;
+    letter-spacing:0.03em;
+  }
+  .approval blockquote{font-size:1.5rem;line-height:1.45;max-width:640px;font-weight:500;}
+  .approval .who{font-family:'Space Mono',monospace;font-size:0.82rem;color:#4a473f;margin-top:18px;display:block;}
+
+  /* ---------------- CONTACT: punch list ---------------- */
+  .contact-wrap{background:var(--black);color:var(--paper);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .contact-grid h2{font-size:clamp(1.9rem,3.4vw,2.8rem);margin-bottom:22px;color:var(--paper);}
+  .punch-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px;}
+  .punch-item .box{width:20px;height:20px;border:2px solid var(--yellow);flex-shrink:0;margin-top:3px;}
+  .punch-item div p{color:var(--concrete);font-size:0.95rem;line-height:1.5;}
+  .punch-item div .k{color:var(--yellow);font-family:'Space Mono',monospace;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:4px;}
+
+  form{display:flex;flex-direction:column;gap:20px;}
+  .field{display:flex;flex-direction:column;gap:8px;}
+  label{font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--concrete);text-transform:uppercase;letter-spacing:0.05em;}
+  input,select,textarea{
+    background:var(--ink);border:2px solid #39362e;color:var(--paper);padding:13px 14px;
+    font-family:'Space Grotesk',sans-serif;font-size:0.95rem;outline:none;transition:border-color .2s;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--yellow);}
+  select option{background:var(--ink);}
+  textarea{resize:vertical;min-height:80px;}
+  form .btn-fill{align-self:flex-start;margin-top:6px;}
+
+  footer{
+    background:var(--ink);color:var(--concrete);padding:30px 5%;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:0.8rem;
+    border-top:4px solid var(--yellow);
+  }
+
+  /* ---------------- RESPONSIVE ---------------- */
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .mobile-toggle{display:block;}
+    .ruler{display:none;}
+    .hero-inner{padding-left:0;}
+    .manifest-row{grid-template-columns:60px 1fr 30px;}
+    .manifest-body-inner{padding-left:60px;}
+    .meter-points{grid-template-columns:1fr 1fr;row-gap:30px;}
+    .stat-wall{flex-wrap:wrap;}
+    .stat-col{flex:1 1 50%;border-bottom:4px solid var(--black);}
+    .contact-grid{grid-template-columns:1fr;}
+    .approval{gap:26px;}
+    section{padding:70px 6%;}
+  }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:3px solid var(--rust); outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">IRON<span>&</span>ASH</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="stamp-btn">Get Estimate</button>
+  <button class="mobile-toggle">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:0;max-width:none;">
+  <div class="ruler">
+    <span class="tick">0"</span><span class="tick">4"</span><span class="tick">8"</span>
+    <span class="tick">12"</span><span class="tick">16"</span><span class="tick">20"</span>
+  </div>
+  <div class="hero-inner">
+    <span class="eyebrow">Heavy & Civil Construction — Since 2009</span>
+    <h1>We don't cut<br>corners. We <span class="hl">pour</span><br>foundations.</h1>
+    <p>Iron & Ash handles the jobs other crews turn down — structural concrete, heavy timber, and full-scope builds delivered on a schedule you can hold us to.</p>
+    <div class="hero-actions">
+      <button class="btn btn-fill">Request an Estimate</button>
+      <a href="#projects"><button class="btn btn-line">See the Work</button></a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span>CONCRETE & FOUNDATIONS</span><span>STRUCTURAL STEEL</span><span>HEAVY TIMBER FRAMING</span><span>SITE EXCAVATION</span><span>LICENSED & INSURED</span>
+    <span>CONCRETE & FOUNDATIONS</span><span>STRUCTURAL STEEL</span><span>HEAVY TIMBER FRAMING</span><span>SITE EXCAVATION</span><span>LICENSED & INSURED</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-head">
+    <span class="tag mono">Work Order Manifest</span>
+    <h2>What's on the job.</h2>
+    <p>Tap a line item to see scope. Every job runs through our own crews — no markup passed down from a sub.</p>
+  </div>
+  <div class="manifest" id="manifest">
+    <div class="manifest-row">
+      <span class="frac mono">1/8"</span>
+      <h3>Concrete & Foundations</h3>
+      <span class="plus">+</span>
+      <div class="manifest-body"><div class="manifest-body-inner">Footings, slabs, retaining walls, and drainage — engineered for the soil in front of us, not a generic spec sheet.<span class="spec">TYPICAL RUN: 2–4 WEEKS</span></div></div>
+    </div>
+    <div class="manifest-row">
+      <span class="frac mono">1/4"</span>
+      <h3>Structural Framing</h3>
+      <span class="plus">+</span>
+      <div class="manifest-body"><div class="manifest-body-inner">Steel and heavy timber framing, load calculations included, inspected before the next trade steps in.<span class="spec">TYPICAL RUN: 2–5 WEEKS</span></div></div>
+    </div>
+    <div class="manifest-row">
+      <span class="frac mono">3/8"</span>
+      <h3>Excavation & Sitework</h3>
+      <span class="plus">+</span>
+      <div class="manifest-body"><div class="manifest-body-inner">Grading, excavation, utility trenching, and site prep, sequenced to keep the rest of the build on schedule.<span class="spec">TYPICAL RUN: 1–3 WEEKS</span></div></div>
+    </div>
+    <div class="manifest-row">
+      <span class="frac mono">1/2"</span>
+      <h3>Full-Scope Builds</h3>
+      <span class="plus">+</span>
+      <div class="manifest-body"><div class="manifest-body-inner">Ground-up residential and commercial construction, one contract, one crew, one schedule.<span class="spec">TYPICAL RUN: 4–10 MONTHS</span></div></div>
+    </div>
+    <div class="manifest-row">
+      <span class="frac mono">5/8"</span>
+      <h3>Renovation & Structural Repair</h3>
+      <span class="plus">+</span>
+      <div class="manifest-body"><div class="manifest-body-inner">Load-bearing changes, additions, and rebuilds after structural damage or code violations.<span class="spec">TYPICAL RUN: 3–12 WEEKS</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="meter-wrap" id="process" style="max-width:none;">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="section-head">
+      <span class="tag mono">Job Progress</span>
+      <h2>How the meter fills.</h2>
+      <p>The same four checkpoints on every contract — so you always know exactly where the job stands.</p>
+    </div>
+    <div class="meter"><div class="meter-fill"></div></div>
+    <div class="meter-points">
+      <div class="mpoint"><span class="mono">0%</span><h3>Bid Locked</h3><p>Fixed-price bid signed off, no allowances left vague.</p></div>
+      <div class="mpoint"><span class="mono">25%</span><h3>Permits Pulled</h3><p>Drawings finalized, inspections scheduled before groundbreak.</p></div>
+      <div class="mpoint"><span class="mono">70%</span><h3>Structure Up</h3><p>Foundation, framing, and rough trades complete and inspected.</p></div>
+      <div class="mpoint"><span class="mono">100%</span><h3>Handover</h3><p>Punch list closed, documentation delivered, keys in hand.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="padding-top:0;">
+  <div class="stat-wall">
+    <div class="stat-col"><div class="figure">340+</div><div class="label mono">Jobs closed out</div></div>
+    <div class="stat-col"><div class="figure">17</div><div class="label mono">Years on site</div></div>
+    <div class="stat-col"><div class="figure">96%</div><div class="label mono">On-schedule rate</div></div>
+    <div class="stat-col"><div class="figure">0</div><div class="label mono">Lost-time incidents '25</div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-head">
+    <span class="tag mono">Field Photos</span>
+    <h2>Scroll the reel.</h2>
+  </div>
+  <div class="filmstrip">
+    <div class="frame"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Residential build"><span class="frame-tag mono">RES — 2025</span><div class="frame-title"><h3 style="font-size:1.1rem;">Millbrook Residence</h3></div></div>
+    <div class="frame"><img src="https://images.unsplash.com/photo-1541976590-713941681591?w=600&q=80" alt="Steel frame structure"><span class="frame-tag mono">STRUCT — 2025</span><div class="frame-title"><h3 style="font-size:1.1rem;">Depot Row Steel Frame</h3></div></div>
+    <div class="frame"><img src="https://images.unsplash.com/photo-1590644365607-1c5a92909a55?w=600&q=80" alt="Concrete foundation pour"><span class="frame-tag mono">CIVIL — 2024</span><div class="frame-title"><h3 style="font-size:1.1rem;">Harbor Rd. Foundation</h3></div></div>
+    <div class="frame"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Kitchen renovation"><span class="frame-tag mono">RENO — 2024</span><div class="frame-title"><h3 style="font-size:1.1rem;">Elmwood Rebuild</h3></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section>
+  <div class="approval">
+    <div class="stamp">JOB<br>APPROVED</div>
+    <div>
+      <blockquote>"We got one fixed number and they never came back asking for more. The framing crew alone saved us three weeks."</blockquote>
+      <span class="who mono">— D. OKONKWO, MILLBROOK RESIDENCE</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-wrap" id="contact" style="max-width:none;">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="contact-grid">
+      <div>
+        <span class="tag mono" style="color:var(--yellow);">Start a Job</span>
+        <h2>Get it on the schedule.</h2>
+        <div class="punch-item"><div class="box"></div><div><span class="k">Phone</span><p>+234 802 555 1190</p></div></div>
+        <div class="punch-item"><div class="box"></div><div><span class="k">Email</span><p>[email protected]</p></div></div>
+        <div class="punch-item"><div class="box"></div><div><span class="k">Yard</span><p>22 Industrial Way, Lagos</p></div></div>
+        <div class="punch-item"><div class="box"></div><div><span class="k">Hours</span><p>Mon–Sat, 7am–6pm</p></div></div>
+      </div>
+      <form onsubmit="return false;">
+        <div class="field"><label for="name">Name</label><input id="name" type="text" placeholder="Your full name"></div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="[email protected]"></div>
+        <div class="field">
+          <label for="scope">Scope of work</label>
+          <select id="scope">
+            <option>Concrete & foundations</option>
+            <option>Structural framing</option>
+            <option>Excavation & sitework</option>
+            <option>Full-scope build</option>
+            <option>Renovation / repair</option>
+          </select>
+        </div>
+        <div class="field"><label for="details">Job details</label><textarea id="details" placeholder="Location, size, and timeline"></textarea></div>
+        <button class="btn btn-fill" type="submit">Send Request</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="mono">© 2026 IRON & ASH CONSTRUCTION LTD.</div>
+  <div class="mono">LICENSED & INSURED — REG NO. RC 771305</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.manifest-row').forEach(row => {
+    row.addEventListener('click', () => {
+      const wasOpen = row.classList.contains('open');
+      document.querySelectorAll('.manifest-row').forEach(r => r.classList.remove('open'));
+      if(!wasOpen) row.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
